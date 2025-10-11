@@ -31,7 +31,7 @@ class Studio94App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => RadioProvider()..initialize(),
+      create: (_) => RadioProvider(),
       child: Consumer<RadioProvider>(
         builder: (context, radioProvider, child) {
           return MaterialApp(

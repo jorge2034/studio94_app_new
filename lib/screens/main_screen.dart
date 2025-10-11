@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../constants/app_colors.dart';
+import '../providers/radio_provider.dart';
 import 'home_screen.dart';
 import 'programs_screen.dart';
 import 'news_screen.dart';
@@ -15,6 +17,7 @@ class MainScreen extends StatefulWidget {
 
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
+  bool _isInitialized = false;
 
   final List<Widget> _screens = const [
     HomeScreen(),
@@ -22,6 +25,18 @@ class _MainScreenState extends State<MainScreen> {
     NewsScreen(),
     SettingsScreen(),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    // Inicializar el provider después de que el widget tree esté construido
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && !_isInitialized) {
+        _isInitialized = true;
+        context.read<RadioProvider>().initialize();
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,10 +65,14 @@ class _MainScreenState extends State<MainScreen> {
             });
           },
           type: BottomNavigationBarType.fixed,
-          backgroundColor: isDark ? AppColors.secondaryDark : AppColors.secondaryLight,
+          backgroundColor:
+              isDark ? AppColors.secondaryDark : AppColors.secondaryLight,
           selectedItemColor: AppColors.highlightDark,
-          unselectedItemColor: isDark ? AppColors.textSecondaryDark : AppColors.textSecondaryLight,
-          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+          unselectedItemColor: isDark
+              ? AppColors.textSecondaryDark
+              : AppColors.textSecondaryLight,
+          selectedLabelStyle:
+              const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
           unselectedLabelStyle: const TextStyle(fontSize: 12),
           elevation: 0,
           items: const [
